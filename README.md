@@ -1,6 +1,6 @@
 # Library Management System — SQL Database & Analytics
 
-![Library Management System](library_banner.png)
+![Library Management System](assets/library_banner.png)
 
 A relational database and SQL analytics project built in **PostgreSQL** to model and analyze library operations across branches, staff, book inventory, members, borrowing records, and returns.
 
@@ -21,9 +21,9 @@ A relational database and SQL analytics project built in **PostgreSQL** to model
 
 ## Database Schema & ERD
 
-![Library Database ERD](library_erd.png)
+![Library Database ERD](assets/library_erd.png)
 
-The schema (`Schema.sql`) defines **6 normalized tables** linked by primary keys, foreign keys, and a unique return constraint (`uq_return_issued`):
+The schema (`sql/Schema.sql`) defines **6 normalized tables** linked by primary keys, foreign keys, and a unique return constraint (`uq_return_issued`):
 
 | Table | Purpose | Key Constraints |
 | :--- | :--- | :--- |
@@ -36,7 +36,7 @@ The schema (`Schema.sql`) defines **6 normalized tables** linked by primary keys
 
 ---
 
-## SQL Questions & Queries (`queries.sql`)
+## SQL Questions & Queries (`sql/queries.sql`)
 
 ### Part 1: CRUD Operations (`Q1`–`Q4`)
 
@@ -203,19 +203,38 @@ LIMIT 3;
 
 ## Repository Structure
 
+```text
+Library_Management_System/
+├── assets/
+│   ├── library_banner.png
+│   └── library_erd.png
+├── data/
+│   ├── books.xlsx
+│   ├── branch.xlsx
+│   ├── employees.xlsx
+│   ├── issued_status.xlsx
+│   ├── members.xlsx
+│   └── return_status.xlsx
+├── sql/
+│   ├── Schema.sql
+│   └── queries.sql
+├── .gitignore
+└── README.md
+```
+
 | File | Description |
 | :--- | :--- |
-| `Schema.sql` | PostgreSQL DDL script creating all 6 tables, primary/foreign keys, and unique constraints |
-| `queries.sql` | Clean SQL script containing all 13 CRUD and analytical queries (`Q1`–`Q13`) |
-| `library_erd.png` | Entity-Relationship Diagram generated in pgAdmin 4 |
-| `library_banner.png` | Project banner image |
-| `books.xlsx`, `branch.xlsx`, `employees.xlsx`, `members.xlsx`, `issued_status.xlsx`, `return_status.xlsx` | Source datasets for each table |
+| `sql/Schema.sql` | PostgreSQL DDL script creating all 6 tables, primary/foreign keys, and unique constraints |
+| `sql/queries.sql` | Clean SQL script containing all 13 CRUD and analytical queries (`Q1`–`Q13`) |
+| `assets/library_erd.png` | Entity-Relationship Diagram generated in pgAdmin 4 |
+| `assets/library_banner.png` | Project banner image |
+| `data/*.xlsx` | Source datasets for each table (`books`, `branch`, `employees`, `members`, `issued_status`, `return_status`) |
 
 ---
 
 ## How to Run Locally
 
 1. Create a PostgreSQL database (e.g., `library_db`) in pgAdmin or `psql`.
-2. Execute `Schema.sql` to create the tables and foreign-key relationships.
-3. Import the 6 `.xlsx` datasets (in parent-to-child order: `branch` → `employees` → `books` → `members` → `issued_status` → `return_status`).
-4. Run the queries in `queries.sql`.
+2. Execute `sql/Schema.sql` to create the tables and foreign-key relationships.
+3. Import the 6 `.xlsx` datasets from `data/` (in parent-to-child order: `branch` → `employees` → `books` → `members` → `issued_status` → `return_status`).
+4. Run the queries in `sql/queries.sql`.
